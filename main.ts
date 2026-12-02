@@ -33,6 +33,11 @@ function main(): void {
   if (PITCH.trim().length === 0) {
     throw new Error("pitch must not be only whitespace");
   }
+  // The gate scores one line: a newline inside the pitch would split
+  // it across lines, so refuse it here instead of shipping a bad entry.
+  if (PITCH.includes("\n") || PITCH.includes("\r")) {
+    throw new Error("pitch must be a single line");
+  }
 
   // The grader reads /output as another user, so the folder stays
   // world-readable (0755) and the file world-readable (0644).
