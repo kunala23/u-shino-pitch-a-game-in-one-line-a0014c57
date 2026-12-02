@@ -39,10 +39,11 @@ function main(): void {
     throw new Error("pitch must be a single line");
   }
 
-  // The grader reads /output as another user, so the folder stays
-  // world-readable (0755) and the file world-readable (0644).
+  // The grader reads /output as another user, so the file is made
+  // world-readable (0644). The folder itself is not chmodded: in the
+  // grader it is a root-owned mount point (already 0777) that the
+  // program's user cannot chmod.
   mkdirSync(OUTPUT_DIR, { recursive: true, mode: 0o755 });
-  chmodSync(OUTPUT_DIR, 0o755);
   writeFileSync(OUTPUT_FILE, PITCH, { encoding: "utf8" });
   chmodSync(OUTPUT_FILE, 0o644);
 
